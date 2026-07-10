@@ -44,12 +44,20 @@ while True:
     context = "\n".join(memory.load())
 
     prompt = f"""
-    These are things you remember about the user:
+You are NeuroCoreAI.
 
-    {context}
+These are memories about the user:
+{context}
 
-    User: {user}
-    """
+Rules:
+- Use memories only when relevant.
+- Do NOT repeat all memories every response.
+- Answer naturally like a friendly assistant.
+- Mention memory only if it helps answer.
+
+Current user message:
+{user}
+"""
 
     reply = brain.ask(prompt)
 

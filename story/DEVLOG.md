@@ -19,3 +19,30 @@ v0.1
 ## Next
 - Add conversation history
 - Add memory system
+v1.5 Alpha
+
+## Features
+
+✅ Brain  
+✅ Memory  
+✅ Desktop UI  
+⏳ Voice  
+⏳ Settings panel  
+⏳ Memory sidebar  
+⏳ System actions  
+⏳ Vision support  
+
+## Milestones
+
+🧠 Neuro received first response  
+🧠 Neuro received first permanent memory  
+🧠 Neuro received first desktop body  
+
+## Next
+
+- Add conversation history
+- Improve UI layout
+- Add memory viewer panel
+- Add microphone support
+- Add startup animation
+- Create executable app (.exe)
