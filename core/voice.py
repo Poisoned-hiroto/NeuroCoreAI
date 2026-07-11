@@ -1,5 +1,6 @@
 import speech_recognition as sr
 import pyttsx3
+import threading
 
 
 class Voice:
@@ -8,10 +9,24 @@ class Voice:
 
         self.recognizer = sr.Recognizer()
 
-        # Better noise handling
-        self.recognizer.energy_threshold = 4000
+        # Better microphone settings
+        self.recognizer.energy_threshold = 500
         self.recognizer.dynamic_energy_threshold = True
-        self.recognizer.pause_threshold = 1.0
+        self.recognizer.pause_threshold = 0.8
+
+        # Initialize TTS only once
+        self.engine = pyttsx3.init()
+
+        self.engine.setProperty("rate", 165)
+        self.engine.setProperty("volume", 1.0)
+
+        voices = self.engine.getProperty("voices")
+
+        if len(voices) > 1:
+            self.engine.setProperty("voice", voices[1].id)
+
+        # Prevent simultaneous speaking
+        self.lock = threading.Lock()
 
 
     def listen(self):
@@ -20,101 +35,64 @@ class Voice:
 
             with sr.Microphone() as source:
 
-                print("\nListening...")
+                print("\n🎤 Listening...")
 
-                # Learn room noise
                 self.recognizer.adjust_for_ambient_noise(
                     source,
-                    duration=1.5
+                    duration=0.8
                 )
 
                 audio = self.recognizer.listen(
                     source,
                     timeout=5,
-                    phrase_time_limit=5
+                    phrase_time_limit=6
                 )
 
-            text = self.recognizer.recognize_google(
-                audio
-            )
+            print("🧠 Recognizing...")
 
-            print(
-                "You said:",
-                text
-            )
+            text = self.recognizer.recognize_google(audio)
+
+            print(f"✅ You said: {text}")
 
             return text.lower()
-
 
         except sr.WaitTimeoutError:
 
             return ""
 
-
         except sr.UnknownValueError:
 
-            print(
-                "Didn't understand"
-            )
+            print("🤔 Didn't understand.")
 
             return ""
 
+        except sr.RequestError:
+
+            print("🌐 Google Speech API unavailable.")
+
+            return ""
 
         except Exception as e:
 
-            print(
-                "Listen Error:",
-                e
-            )
+            print("Voice Error:", e)
 
             return ""
 
 
     def speak(self, text):
 
-        try:
+        with self.lock:
 
-            print(
-                "Neuro speaking:",
-                text
-            )
+            try:
 
-            engine = pyttsx3.init()
+                print(f"🗣 Neuro: {text}")
 
-            engine.setProperty(
-                "rate",
-                165
-            )
+                self.engine.stop()
 
-            engine.setProperty(
-                "volume",
-                1
-            )
+                self.engine.say(str(text))
 
-            voices = engine.getProperty(
-                "voices"
-            )
+                self.engine.runAndWait()
 
-            # usually female/smoother voice
-            if len(voices) > 1:
+            except Exception as e:
 
-                engine.setProperty(
-                    "voice",
-                    voices[1].id
-                )
-
-            engine.say(
-                str(text)
-            )
-
-            engine.runAndWait()
-
-            engine.stop()
-
-
-        except Exception as e:
-
-            print(
-                "Speak Error:",
-                e
-            )
+                print("Speak Error:", e)

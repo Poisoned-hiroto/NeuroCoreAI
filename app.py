@@ -4,61 +4,75 @@ from memory.memory_manager import MemoryManager
 brain = Brain()
 memory = MemoryManager()
 
-print("===== NeuroCoreAI v0.3 =====")
+print("=" * 40)
+print("        NeuroCoreAI v0.3")
+print("=" * 40)
+
+remember_patterns = [
+    "my name is",
+    "i built you",
+    "i created you",
+    "i like",
+    "my goal is",
+    "my interview",
+    "my birthday",
+    "remember"
+]
 
 while True:
 
-    user = input("\nYou: ")
+    user = input("\nYou: ").strip()
 
-    if user.lower() == "exit":
+    if not user:
+        continue
+
+    if user.lower() in ["exit", "quit"]:
+        print("\nNeuro: Goodbye! 👋")
         break
 
-    remembered_patterns = [
-        "my name is",
-        "i built you",
-        "i created you",
-        "i like",
-        "my goal is",
-        "my interview",
-        "my birthday",
-        "remember"
-    ]
-
-    if any(x in user.lower() for x in remembered_patterns):
+    # Save important memories
+    if any(pattern in user.lower() for pattern in remember_patterns):
 
         memory.save(user)
 
-        print("\nNeuro: I think this is important. I'll remember it.")
+        print("\nNeuro: Got it. I'll remember that.")
 
+    # Show memories
     if user.lower() == "what do you remember":
 
         saved = memory.load()
 
-        print("\nNeuro remembers:")
+        if not saved:
+            print("\nNeuro: I don't remember anything yet.")
+        else:
+            print("\nNeuro remembers:")
 
-        for item in saved:
-            print("-", item)
+            for item in saved:
+                print(f"• {item}")
 
         continue
 
+    # Build context
     context = "\n".join(memory.load())
 
     prompt = f"""
 You are NeuroCoreAI.
 
-These are memories about the user:
+User Memories:
 {context}
 
 Rules:
-- Use memories only when relevant.
-- Do NOT repeat all memories every response.
-- Answer naturally like a friendly assistant.
-- Mention memory only if it helps answer.
 
-Current user message:
+- Speak naturally.
+- Keep replies short.
+- Use memories only if relevant.
+- Never list all memories unless asked.
+- Act like a helpful AI assistant.
+
+User:
 {user}
 """
 
     reply = brain.ask(prompt)
 
-    print("\nNeuro:", reply)
+    print(f"\nNeuro: {reply}")
