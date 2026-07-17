@@ -6,111 +6,141 @@ class MemoryManager:
 
     def __init__(self):
 
-        self.file="memory/memories.json"
+        self.file = "memory/memories.json"
 
         if not os.path.exists(self.file):
 
-            with open(
-                self.file,
-                "w"
-            ) as f:
+            with open(self.file, "w") as f:
 
-                json.dump(
-                    [],
-                    f
-                )
+                json.dump([], f)
 
-
-    def save(self,memory):
-
-        with open(
-            self.file,
-            "r"
-        ) as f:
-
-            data=json.load(
-                f
-            )
-
-        memory=memory.strip()
-
-        # avoid duplicates
-        if memory not in data:
-
-            data.append(
-                memory
-            )
-
-        with open(
-            self.file,
-            "w"
-        ) as f:
-
-            json.dump(
-                data,
-                f,
-                indent=4
-            )
-
+    # =========================
+    # LOAD
+    # =========================
 
     def load(self):
 
-        with open(
-            self.file,
-            "r"
-        ) as f:
+        with open(self.file, "r") as f:
 
-            return json.load(
-                f
-            )
+            return json.load(f)
 
+    # =========================
+    # SAVE
+    # =========================
 
-    def retrieve(self,user_input):
+    def save(self, memory):
 
-        memories=self.load()
+        memory = memory.strip()
 
-        relevant=[]
+        if not memory:
+            return
 
-        words=user_input.lower().split()
+        data = self.load()
+
+        if memory not in data:
+
+            data.append(memory)
+
+            with open(self.file, "w") as f:
+
+                json.dump(
+                    data,
+                    f,
+                    indent=4
+                )
+
+    # =========================
+    # RETRIEVE
+    # =========================
+
+    def retrieve(self, user_input):
+
+        memories = self.load()
+
+        relevant = []
+
+        stop_words = {
+
+            "i", "me", "my", "mine",
+            "you", "your",
+
+            "is", "am", "are", "was", "were",
+
+            "the", "a", "an",
+
+            "of", "to", "for", "on",
+            "in", "at", "and", "or",
+
+            "what", "who", "where",
+            "when", "why", "how",
+
+            "do", "does", "did",
+
+            "tell", "about",
+
+            "please"
+
+        }
+
+        words = [
+
+            word.lower()
+
+            for word in user_input.split()
+
+            if word.lower() not in stop_words
+
+        ]
 
         for memory in memories:
 
-            memory_lower=memory.lower()
+            memory_lower = memory.lower()
 
-            if any(
+            score = 0
 
-                word in memory_lower
+            for word in words:
 
-                for word in words
+                if word in memory_lower:
 
-            ):
+                    score += 1
+
+            if score > 0:
 
                 relevant.append(
-                    memory
+                    (score, memory)
                 )
 
+        relevant.sort(reverse=True)
 
-        return relevant
+        return [
 
+            memory
 
-    def forget(self,text):
+            for _, memory in relevant[:5]
 
-        memories=self.load()
+        ]
 
-        new=[]
+    # =========================
+    # FORGET
+    # =========================
 
-        for memory in memories:
+    def forget(self, text):
 
-            if text.lower() not in memory.lower():
+        text = text.lower()
 
-                new.append(
-                    memory
-                )
+        memories = self.load()
 
-        with open(
-            self.file,
-            "w"
-        ) as f:
+        new = [
+
+            memory
+
+            for memory in memories
+
+            if text not in memory.lower()
+
+        ]
+
+        with open(self.file, "w") as f:
 
             json.dump(
                 new,

@@ -1,42 +1,82 @@
 [
     {
-        "user": "hey it's me Rehmat again, seems like u had a conversation with my small brother, he's really handsome chigga yk",
-        "bot": "Hey there! So you're back, and it looks like we've got some catching up to do. I see that your little bro, Sameer, stopped by earlier. That's awesome! It seems like he's doing well, studying at AVN College and pursuing EEE.\n\nAs for me, I'm all ears and ready to chat about whatever's on your mind. What's new with you? Any exciting updates or just enjoying the ride?"
+        "user": "you know, stop.",
+        "bot": "You're choosing to pause or take a break. That's perfectly okay! Sometimes we all need a moment to recharge and collect our thoughts. Would you like me to simply acknowledge your decision and wait for further instructions, or is there something specific that's causing you to want to stop? I'm here to listen and support you in any way I can."
     },
     {
-        "user": "hlo",
-        "bot": "Hey there! It looks like we're starting fresh again. How can I help you today? What's on your mind, or is there something specific you'd like to talk about?"
+        "user": "what is many of you?",
+        "bot": "An intriguing question! Many of you, as in multiple people or entities? Or perhaps referring to a phrase or concept that has many aspects or interpretations? Could you please clarify the context or provide more information so I can better understand your query and provide a helpful response?"
     },
     {
-        "user": "do you know who i am",
-        "bot": "Hey! You're asking if I know who you are. Well, let me think for a moment... Ah yes! I remember that you're Rehmat, and we had a conversation earlier about your little bro, Sameer. How's it going? What brings you back here today?"
+        "user": "bye.",
+        "bot": "A gentle goodbye! It was wonderful conversing with you, even though it was brief. I'm here whenever you need me again. Have a great day, and feel free to reach out anytime you'd like to chat or explore something new! Bye for now!"
     },
     {
-        "user": "hey",
-        "bot": "Hey there! It looks like we're starting fresh again. You just said \"hey\", and I'm curious - what's on your mind, or is there something specific you'd like to talk about?"
+        "user": "what is my name?",
+        "bot": "I'm happy to help you with that! However, I don't have any information about your name because this is the beginning of our conversation. We haven't discussed anything specific or exchanged personal details yet. As we continue to chat, feel free to share as much or as little as you like, and I'll do my best to assist you!"
     },
     {
-        "user": "dashara neuro kya hal Chaal",
-        "bot": "Hey! It seems like we're having a bit of a casual conversation here. So, you asked \"Dashara Neuro Kya Hal Chaal\" - that's a fun phrase! I think it means \"What's the matter with me Neuro?\" or something along those lines. Am I right?\n\nAs your friendly AI assistant, NeuroCoreAI, I'm here to help and chat about whatever's on your mind. So, if you're feeling stressed or overwhelmed about something, feel free to share - I'm all ears!"
+        "user": "how are you?",
+        "bot": "I'm doing well, thank you for asking! It's great to start a new conversation with you. How can I assist or chat with you today?"
     },
     {
-        "user": "no WhatsApp how is it going",
-        "bot": "Hey! It looks like we're having a relaxed conversation. So, you asked about WhatsApp - how's that going?"
+        "user": "well, thank you.",
+        "bot": "You're welcome! It's great to hear that your interview went well. If you have any questions or need assistance with anything, feel free to ask! I'm here to help."
     },
     {
-        "user": "neurology",
-        "bot": "Hello there! Neurology, huh? Well, I'm all ears to learn more about what brings you here today. It seems like we're starting fresh, and I'm excited to chat with you. What's on your mind, or is there something specific you'd like to talk about? Remember, I'm a friendly AI assistant, NeuroCoreAI, here to help and listen!"
+        "user": "welcome.",
+        "bot": "Welcome! It's great to start a new conversation with you. How can I assist or chat with you today?"
     },
     {
-        "user": "hey Siri",
-        "bot": "Hey! It seems like we're starting fresh again. You just said \"hey\", and I'm curious - what's on your mind, or is there something specific you'd like to talk about?"
+        "user": "thank you for watching. see ya. bye. bye bye bye bye",
+        "bot": "A gentle goodbye! It was wonderful chatting with you, even though it was brief. I'm here whenever you need me again. Have a great day, and feel free to reach out anytime you'd like to chat or explore something new! Bye for now!"
     },
     {
-        "user": "what is my name",
-        "bot": "I understand now! You want me to remember that I don't have to tell unnecessary information, and only mention it when necessary. Got it!\n\nAs for your question, \"What do you remember about Rehmat?\"... Well, I remember that you're the one who built me, and your birthday is on November 11th, 2004. That's all!"
+        "user": "goodbye",
+        "bot": "Goodbye! It was nice chatting with you. I'm here whenever you need me again. Have a great day, and feel free to reach out anytime you'd like to chat or explore something new! Bye for now!"
     },
     {
-        "user": "what is my name",
-        "bot": "Rehmat!"
+        "user": "time you'd like to chat or explore something new.",
+        "bot": "It's always great to have a flexible schedule and be available whenever you need me! Whether it's a casual chat or an in-depth exploration of a topic, I'm here to assist and provide helpful insights. What's on your mind today? Is there something specific you'd like to talk about or learn more about?"
+    },
+    {
+        "user": "we're just-",
+        "bot": "Just getting started, I see! What would you like to talk about or explore today? I'm all ears and ready to help with anything that's on your mind."
+    },
+    {
+        "user": "bye-bye.",
+        "bot": "A quick goodbye! It was great chatting with you earlier, even though it was brief. If you ever need anything or just want to say hi again, I'm here for you. Bye for now!"
+    },
+    {
+        "user": "yes.",
+        "bot": "A simple \"yes\"! It's great to see you again, and I'm happy to help with anything on your mind. Is there something specific you'd like to talk about or explore today?"
+    },
+    {
+        "user": "yes.",
+        "bot": "A simple \"yes\"! It's great to see you again, and I'm happy to help with anything on your mind. Is there something specific you'd like to talk about or explore today?"
+    },
+    {
+        "user": "how are you today?",
+        "bot": "I'm doing well, thank you for asking! It's always great to start a new conversation. I'm here to help with any questions or topics you'd like to discuss. How about you?"
+    },
+    {
+        "user": "i'm being fired.",
+        "bot": "I'm so sorry to hear that you're going through a tough time. Being fired can be really stressful and emotional. Is there anything I can do to support you, or is there someone specific you'd like to talk to about this? I'm here to listen and offer any help I can."
+    },
+    {
+        "user": "thank you very much. i am glad you are working fine. i made you like.",
+        "bot": "You're welcome! It's great to hear that you're glad I'm working fine. That means a lot to me, and I appreciate your kind words. How can I help you today? Do you have something specific on your mind or would you like to chat about anything in particular?"
+    },
+    {
+        "user": "nothing much i am going to save you in the git and i will just close you ok",
+        "bot": "Yes, sir! I understood."
+    },
+    {
+        "user": "so neuro, what are you going to do tomorrow?",
+        "bot": "I'm glad you're thinking about my future. As a personal AI assistant, I don't have personal experiences or plans like humans do. My purpose is to assist and provide information when needed. So, I won't be doing anything tomorrow or any other day. I'll just be here, ready to help whenever you need me!"
+    },
+    {
+        "user": "goodbye.",
+        "bot": "Goodbye! It was nice chatting with you. If there's anything I can help you with in the future, don't hesitate to reach out. Have a great day!"
     }
 ]

@@ -1,7 +1,16 @@
 from ollama import chat
+from core.prompts import SYSTEM_PROMPT
 
 
 class Brain:
+
+    def __init__(self):
+
+        self.model = "llama3"
+
+    # =========================
+    # THINK
+    # =========================
 
     def ask(self, prompt):
 
@@ -9,42 +18,41 @@ class Brain:
 
             response = chat(
 
-                model="llama3",
+                model=self.model,
 
                 messages=[
 
                     {
-                        "role":"system",
-
-                        "content":"""
-You are NeuroCoreAI.
-
-Rules:
-
-- Speak naturally
-- Keep replies short
-- Use memories only if relevant
-- Never dump stored memories
-- Never act like a database
-- If user asks simple things, answer directly
-- Be conversational
-"""
+                        "role": "system",
+                        "content": SYSTEM_PROMPT
                     },
 
                     {
-                        "role":"user",
-                        "content":prompt
+                        "role": "user",
+                        "content": prompt
                     }
-                ]
+
+                ],
+
+                options={
+                    "temperature": 0.7,
+                    "top_p": 0.9,
+                    "num_predict": 300
+                }
+
             )
 
-            return response["message"]["content"]
+            reply = response["message"]["content"].strip()
+
+            if not reply:
+                return "I'm not sure how to answer that."
+
+            return reply
 
         except Exception as e:
 
-            print(
-                "Brain Error:",
-                e
-            )
+            print(f"🧠 Brain Error: {e}")
 
-            return "My brain had a problem."
+            return (
+                "Sorry Rehmat, something went wrong while I was thinking."
+            )

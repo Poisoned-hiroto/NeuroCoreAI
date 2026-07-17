@@ -1,15 +1,87 @@
-from wakeword import WakeWord
+import re
 
-wake = WakeWord()
 
-while True:
+class WakeWord:
 
-    if wake.detect():
+    def __init__(self):
 
-        voice.speak(
-            "Greetings"
+        # Main wake words
+        self.wake_words = [
+
+            "hello",
+            "hey",
+            "hi",
+
+            "hello neuro",
+            "hey neuro",
+            "hi neuro",
+
+            "neuro"
+
+        ]
+
+        # Sleep words
+        self.sleep_words = [
+
+            "bye",
+            "goodbye",
+            "go to sleep",
+            "sleep",
+            "stop listening",
+            "shutdown"
+
+        ]
+
+    # =====================================
+
+    def clean(self, text):
+
+        text = text.lower().strip()
+
+        text = re.sub(
+
+            r"[^\w\s]",
+
+            "",
+
+            text
+
         )
 
-        command = voice.listen()
+        return text
 
-        reply = brain.ask(command)
+    # =====================================
+
+    def detect(self, text):
+
+        if not text:
+
+            return False
+
+        text = self.clean(text)
+
+        for wake in self.wake_words:
+
+            if wake == text:
+
+                return True
+
+        return False
+
+    # =====================================
+
+    def detect_sleep(self, text):
+
+        if not text:
+
+            return False
+
+        text = self.clean(text)
+
+        for sleep in self.sleep_words:
+
+            if sleep == text:
+
+                return True
+
+        return False

@@ -6,58 +6,31 @@ project_root = os.path.dirname(
         os.path.abspath(__file__)
     )
 )
-
 sys.path.append(project_root)
-
-import customtkinter as ctk
-import tkinter as tk
 import threading
-import math
-import random
-
-from core.voice import Voice
-from core.brain import Brain
-from memory.memory_manager import MemoryManager
-from memory.chat_history import ChatHistory
-
-
-# ========= SYSTEMS =========
-
-voice = Voice()
-brain = Brain()
-memory = MemoryManager()
-history = ChatHistory()
-
-
-# ========= APP =========
+import tkinter as tk
+import customtkinter as ctk
+from ui.orb import Orb
+from ui.chat_panel import ChatPanel
+# =========================
+# SYSTEMS
+# =========================
+from core.bootstrap import assistant, state
+# =========================
+# APP
+# =========================
 
 ctk.set_appearance_mode("dark")
 
 app = ctk.CTk()
 
-app.geometry("1200x700")
 app.title("🧠 NeuroCoreAI")
+app.geometry("1200x850")
 
 
-# ========= STATE =========
-
-state = "idle"
-
-def set_state(new_state):
-
-    global state
-
-    state = new_state
-
-    app.after(
-        0,
-        lambda: status.configure(
-            text=f"Status: {new_state.upper()}"
-        )
-    )
-
-
-# ========= MAIN =========
+# =========================
+# MAIN FRAME
+# =========================
 
 frame = ctk.CTkFrame(app)
 frame.pack(fill="both", expand=True)
@@ -66,168 +39,94 @@ frame.pack(fill="both", expand=True)
 title = ctk.CTkLabel(
     frame,
     text="NeuroCoreAI",
-    font=("Arial",28,"bold")
+    font=("Arial", 30, "bold")
 )
 
-title.pack(pady=20)
+title.pack(pady=(15, 10))
 
+
+# =========================
+# CHAT PANEL
+# =========================
+
+chat = ChatPanel(frame)
+
+
+# =========================
+# ORB
+# =========================
 
 canvas = tk.Canvas(
     frame,
     width=700,
-    height=450,
+    height=350,
     bg="#1a1a1a",
     highlightthickness=0
 )
 
-canvas.pack()
+canvas.pack(pady=15)
 
+orb = Orb(canvas)
+
+
+# =========================
+# STATUS
+# =========================
 
 status = ctk.CTkLabel(
     frame,
-    text="Status: IDLE",
-    font=("Arial",18)
+    text="Status : IDLE",
+    font=("Arial", 18)
 )
 
-status.pack(pady=20)
+status.pack(pady=15)
 
 
-# ========= ORB =========
+# =========================
+# STATE
+# =========================
 
-cx = 350
-cy = 220
+def set_state(new_state):
 
-base_radius = 60
-pulse = 0
+    state.set(new_state)
+
+    orb.set_state(new_state)
+
+    app.after(
+        0,
+        lambda: status.configure(
+            text=f"Status : {new_state.upper()}"
+        )
+    )
 
 
-aura1 = canvas.create_oval(
-    0,0,0,0,
-    outline=""
-)
+# =========================
+# CHAT
+# =========================
 
-aura2 = canvas.create_oval(
-    0,0,0,0,
-    outline=""
-)
+def add_user(text):
 
-aura3 = canvas.create_oval(
-    0,0,0,0,
-    outline=""
-)
+    app.after(
+        0,
+        lambda: chat.add_user(text)
+    )
 
-orb = canvas.create_oval(
-    0,0,0,0,
-    fill="blue",
-    outline=""
-)
 
+def add_neuro(text):
+
+    app.after(
+        0,
+        lambda: chat.add_neuro(text)
+    )
+
+
+# =========================
+# ANIMATION
+# =========================
 
 def animate():
 
-    global pulse
-
-    pulse += 0.05
-
-
-    settings = {
-
-        "idle":(1,5),
-        "listening":(3,15),
-        "thinking":(6,25),
-        "speaking":(4,20)
-
-    }
-
-    speed,boost = settings.get(
-        state,
-        (1,5)
-    )
-
-
-    r=int(
-        127+127*
-        math.sin(pulse)
-    )
-
-    g=int(
-        127+127*
-        math.sin(
-            pulse+2
-        )
-    )
-
-    b=int(
-        127+127*
-        math.sin(
-            pulse+4
-        )
-    )
-
-
-    color=f"#{r:02x}{g:02x}{b:02x}"
-
-
-    size=base_radius+(
-        math.sin(
-            pulse*speed
-        )*boost
-    )
-
-
-    waves=[
-
-        size+30,
-        size+60,
-        size+90
-    ]
-
-    auras=[
-
-        aura1,
-        aura2,
-        aura3
-    ]
-
-
-    for aura,wave in zip(
-        auras,
-        waves
-    ):
-
-        canvas.coords(
-
-            aura,
-
-            cx-wave,
-            cy-wave,
-
-            cx+wave,
-            cy+wave
-        )
-
-        canvas.itemconfig(
-            aura,
-            outline=color
-        )
-
-
-    canvas.coords(
-
-        orb,
-
-        cx-size,
-        cy-size,
-
-        cx+size,
-        cy+size
-    )
-
-    canvas.itemconfig(
-        orb,
-        fill=color
-    )
-
+    orb.animate()
 
     app.after(
         30,
@@ -235,186 +134,122 @@ def animate():
     )
 
 
-# ========= WAKE SYSTEM =========
+# =========================
+# SAFE SPEAK
+# =========================
 
-def wake_loop():
+def speak(text):
 
-    greetings=[
 
-        "Greetings.",
 
-        "Hello.",
+    assistant.speak(text)
 
-        "I'm listening.",
 
-        "Yes?"
-    ]
+# =========================
+# STARTUP
+# =========================
 
+def startup():
+
+    set_state("starting")
+
+    greeting = "Hello Rehmat. I'm online and ready."
+
+    add_neuro(greeting)
+
+    print("🔊 Startup:", greeting)
+
+    speak(greeting)
+
+    set_state("idle")
+
+
+# =========================
+# ASSISTANT
+# =========================
+
+def assistant_thread():
+
+    startup()
 
     while True:
 
-        text=voice.listen()
+        set_state("idle")
+
+        text = assistant.listen()
 
         if not text:
             continue
 
+        if not assistant.wake_detected(text):
+            continue
 
-        text=text.lower()
+        set_state("speaking")
 
-        print(
-            "\nDetected:",
-            text
-        )
+        add_neuro("Yes?")
 
+        print("🔊 Speaking: Yes?")
 
-        if "hey neuro" in text:
+        speak("Yes?")
 
-            set_state(
-                "listening"
-            )
+        while True:
 
-            greeting=random.choice(
-                greetings
-            )
+            set_state("listening")
 
-            print(
-                "Neuro:",
-                greeting
-            )
-
-            voice.speak(
-                greeting
-            )
-
-
-            command=voice.listen()
+            command = assistant.listen()
 
             if not command:
+                break
 
-                set_state(
-                    "idle"
-                )
+            add_user(command)
 
-                continue
+            if command.lower() in [
 
+                "bye",
+                "goodbye",
+                "sleep",
+                "go to sleep",
+                "stop listening"
 
-            print(
-                "Command:",
-                command
-            )
+            ]:
 
+                goodbye = "Alright. Going back to sleep."
 
-            set_state(
-                "thinking"
-            )
+                add_neuro(goodbye)
 
+                set_state("speaking")
 
-            # only retrieve relevant memories
+                print("🔊 Speaking:", goodbye)
 
-            memories="\n".join(
-                memory.retrieve(
-                    command
-                )
-            )
+                speak(goodbye)
 
+                break
 
-            # only last 5 chats
+            set_state("thinking")
 
-            recent=history.load()[-5:]
+            reply = assistant.think(command)
 
-            chat=""
+            print(f"🧠 Reply: {reply}")
 
+            add_neuro(reply)
 
-            for item in recent:
+            set_state("speaking")
 
-                chat += (
+            print("🔊 Sending reply to TTS...")
 
-                    f"User:{item['user']}\n"
+            speak(reply)
 
-                    f"Neuro:{item['bot']}\n"
-                )
+            print("✅ Finished speaking.")
 
-
-            prompt=f"""
-You are NeuroCoreAI.
-
-Relevant memories:
-{memories}
-
-Recent conversation:
-{chat}
-
-Rules:
-
-- Use memories ONLY if relevant
-- NEVER dump all memories
-- NEVER list memory database
-- If user asks name answer directly
-- Speak naturally
-- Keep responses short
-- Act like a real assistant
-
-Current user message:
-{command}
-"""
+        set_state("idle")
 
 
-            try:
+# =========================
+# START
+# =========================
 
-                reply=brain.ask(
-                    prompt
-                )
-
-            except Exception as e:
-
-                print(
-                    "Brain Error:",
-                    e
-                )
-
-                reply="Something went wrong."
-
-
-            print(
-                "Reply:",
-                reply
-            )
-
-
-            history.save(
-                command,
-                reply
-            )
-
-
-            set_state(
-                "speaking"
-            )
-
-
-            try:
-
-                voice.speak(
-                    str(reply)
-                )
-
-            except Exception as e:
-
-                print(
-                    "Voice Error:",
-                    e
-                )
-
-
-            set_state(
-                "idle"
-            )
-
-
-# ========= START =========
-
-thread=threading.Thread(
-    target=wake_loop,
+thread = threading.Thread(
+    target=assistant_thread,
     daemon=True
 )
 
