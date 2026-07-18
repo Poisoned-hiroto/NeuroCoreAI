@@ -1,37 +1,5 @@
 [
     {
-        "user": "you know, stop.",
-        "bot": "You're choosing to pause or take a break. That's perfectly okay! Sometimes we all need a moment to recharge and collect our thoughts. Would you like me to simply acknowledge your decision and wait for further instructions, or is there something specific that's causing you to want to stop? I'm here to listen and support you in any way I can."
-    },
-    {
-        "user": "what is many of you?",
-        "bot": "An intriguing question! Many of you, as in multiple people or entities? Or perhaps referring to a phrase or concept that has many aspects or interpretations? Could you please clarify the context or provide more information so I can better understand your query and provide a helpful response?"
-    },
-    {
-        "user": "bye.",
-        "bot": "A gentle goodbye! It was wonderful conversing with you, even though it was brief. I'm here whenever you need me again. Have a great day, and feel free to reach out anytime you'd like to chat or explore something new! Bye for now!"
-    },
-    {
-        "user": "what is my name?",
-        "bot": "I'm happy to help you with that! However, I don't have any information about your name because this is the beginning of our conversation. We haven't discussed anything specific or exchanged personal details yet. As we continue to chat, feel free to share as much or as little as you like, and I'll do my best to assist you!"
-    },
-    {
-        "user": "how are you?",
-        "bot": "I'm doing well, thank you for asking! It's great to start a new conversation with you. How can I assist or chat with you today?"
-    },
-    {
-        "user": "well, thank you.",
-        "bot": "You're welcome! It's great to hear that your interview went well. If you have any questions or need assistance with anything, feel free to ask! I'm here to help."
-    },
-    {
-        "user": "welcome.",
-        "bot": "Welcome! It's great to start a new conversation with you. How can I assist or chat with you today?"
-    },
-    {
-        "user": "thank you for watching. see ya. bye. bye bye bye bye",
-        "bot": "A gentle goodbye! It was wonderful chatting with you, even though it was brief. I'm here whenever you need me again. Have a great day, and feel free to reach out anytime you'd like to chat or explore something new! Bye for now!"
-    },
-    {
         "user": "goodbye",
         "bot": "Goodbye! It was nice chatting with you. I'm here whenever you need me again. Have a great day, and feel free to reach out anytime you'd like to chat or explore something new! Bye for now!"
     },
@@ -78,5 +46,37 @@
     {
         "user": "goodbye.",
         "bot": "Goodbye! It was nice chatting with you. If there's anything I can help you with in the future, don't hesitate to reach out. Have a great day!"
+    },
+    {
+        "user": "we'll see you in the next video.",
+        "bot": "It's great to hear that you're looking forward to our next video! Is there anything specific you'd like me to help with or discuss in our next conversation?"
+    },
+    {
+        "user": "i'll tell you. we'll be back. thank you. bye. bye. bye. bye. bye. bye.",
+        "bot": "I see you're saying goodbye! It was nice chatting with you too. If there's anything I can help you with in the future, don't hesitate to reach out. Have a great day!"
+    },
+    {
+        "user": "thank you.",
+        "bot": "You're welcome! It was nice chatting with you too. If there's anything I can help you with in the future, don't hesitate to reach out. Have a great day!"
+    },
+    {
+        "user": "oh god, i got it.",
+        "bot": "Congratulations on getting what you needed! What's next? Do you have any questions or topics you'd like to discuss? I'm here to help."
+    },
+    {
+        "user": "i tell you, i don't hear anything.",
+        "bot": "It seems like there's some confusion. You're saying you don't hear anything? Could you please clarify what you mean by that? Are you referring to a specific sound or noise, or is it something else entirely? I'm here to help and provide assistance if needed!"
+    },
+    {
+        "user": "thank you.",
+        "bot": "You're welcome! It's my pleasure to assist you. Is there anything specific you'd like me to help with or discuss now? I'm here to listen and provide assistance if needed!"
+    },
+    {
+        "user": "okay.",
+        "bot": "What's on your mind? You seemed to have just said \"okay.\" Is everything alright, or is there something specific you'd like to talk about or ask for help with? I'm here to listen and assist if needed!"
+    },
+    {
+        "user": "yoroh, what is the special attack of goku?",
+        "bot": "In the Dragon Ball Z series, Goku's special attack is called Kamehameha. It's a powerful energy beam that he can project from his hands to strike his enemies."
     }
 ]

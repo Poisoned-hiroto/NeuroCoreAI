@@ -1,7 +1,7 @@
 import sys
 import os
 import threading
-
+from ui.qt.chat_panel import ChatPanel
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
