@@ -1,37 +1,5 @@
 [
     {
-        "user": "goodbye",
-        "bot": "Goodbye! It was nice chatting with you. I'm here whenever you need me again. Have a great day, and feel free to reach out anytime you'd like to chat or explore something new! Bye for now!"
-    },
-    {
-        "user": "time you'd like to chat or explore something new.",
-        "bot": "It's always great to have a flexible schedule and be available whenever you need me! Whether it's a casual chat or an in-depth exploration of a topic, I'm here to assist and provide helpful insights. What's on your mind today? Is there something specific you'd like to talk about or learn more about?"
-    },
-    {
-        "user": "we're just-",
-        "bot": "Just getting started, I see! What would you like to talk about or explore today? I'm all ears and ready to help with anything that's on your mind."
-    },
-    {
-        "user": "bye-bye.",
-        "bot": "A quick goodbye! It was great chatting with you earlier, even though it was brief. If you ever need anything or just want to say hi again, I'm here for you. Bye for now!"
-    },
-    {
-        "user": "yes.",
-        "bot": "A simple \"yes\"! It's great to see you again, and I'm happy to help with anything on your mind. Is there something specific you'd like to talk about or explore today?"
-    },
-    {
-        "user": "yes.",
-        "bot": "A simple \"yes\"! It's great to see you again, and I'm happy to help with anything on your mind. Is there something specific you'd like to talk about or explore today?"
-    },
-    {
-        "user": "how are you today?",
-        "bot": "I'm doing well, thank you for asking! It's always great to start a new conversation. I'm here to help with any questions or topics you'd like to discuss. How about you?"
-    },
-    {
-        "user": "i'm being fired.",
-        "bot": "I'm so sorry to hear that you're going through a tough time. Being fired can be really stressful and emotional. Is there anything I can do to support you, or is there someone specific you'd like to talk to about this? I'm here to listen and offer any help I can."
-    },
-    {
         "user": "thank you very much. i am glad you are working fine. i made you like.",
         "bot": "You're welcome! It's great to hear that you're glad I'm working fine. That means a lot to me, and I appreciate your kind words. How can I help you today? Do you have something specific on your mind or would you like to chat about anything in particular?"
     },
@@ -78,5 +46,37 @@
     {
         "user": "yoroh, what is the special attack of goku?",
         "bot": "In the Dragon Ball Z series, Goku's special attack is called Kamehameha. It's a powerful energy beam that he can project from his hands to strike his enemies."
+    },
+    {
+        "user": "how odd you put it in.",
+        "bot": "It seems like you're commenting on my previous response about Goku's special attack. You think it's odd that I put it in, right?"
+    },
+    {
+        "user": "hello",
+        "bot": "Hello! It's great to chat with you again. How can I help or assist you today? Is there something specific on your mind, or would you like to talk about a particular topic or interest? I'm here to listen and provide assistance if needed."
+    },
+    {
+        "user": "hlo",
+        "bot": "Hello! It's great to chat with you again. How can I help or assist you today? Is there something specific on your mind, or would you like to talk about a particular topic or interest? I'm here to listen and provide assistance if needed!"
+    },
+    {
+        "user": "how are you",
+        "bot": "I'm doing well, thanks for asking! It's always great to connect with someone new or revisit a conversation. I'm here to help and assist you with any questions or topics you'd like to discuss. How about you? What brings you joy today?"
+    },
+    {
+        "user": "hello.",
+        "bot": "Hello! It's great to chat with you again. How can I help or assist you today? Is there something specific on your mind, or would you like to talk about a particular topic or interest? I'm here to listen and provide assistance if needed."
+    },
+    {
+        "user": "hello.",
+        "bot": "Hello! It's great to chat with you again. How can I help or assist you today? Is there something specific on your mind, or would you like to talk about a particular topic or interest? I'm here to listen and provide assistance if needed."
+    },
+    {
+        "user": "yeah, you can do that.",
+        "bot": "It sounds like you're giving me permission to assist with whatever is on your mind. Is there something specific you'd like my help with, or would you like to explore a particular topic? I'm here to listen and provide assistance if needed."
+    },
+    {
+        "user": "well, how on earth...",
+        "bot": "Well, it sounds like you're feeling a bit astonished or perplexed! I'm here to help and assist you with whatever is on your mind. Would you like to share what's got you wondering? Maybe we can work together to find some clarity or insight."
     }
 ]

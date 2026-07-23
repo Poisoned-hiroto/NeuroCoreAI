@@ -1,41 +1,74 @@
 import sys
-import os
 
 from PySide6.QtWidgets import QApplication
 
-from splash import SplashScreen
-from main_window import MainWindow
+from ui.qt.splash import SplashScreen
+from ui.qt.main_window import MainWindow
 
 
-project_root = os.path.dirname(
-    os.path.dirname(
-        os.path.dirname(
-            os.path.abspath(__file__)
+class NeuroApp:
+
+    # ==========================================
+    # INIT
+    # ==========================================
+
+    def __init__(self):
+
+        self.app = QApplication(sys.argv)
+
+        self.window = None
+
+        self.splash = SplashScreen()
+
+        self.splash.finished.connect(
+            self.launch
         )
-    )
-)
+
+    # ==========================================
+    # LAUNCH MAIN WINDOW
+    # ==========================================
+
+    def launch(self):
+
+        if self.window is not None:
+            return
+
+        self.window = MainWindow()
+
+        self.window.show()
+
+        self.window.start_assistant()
+
+        if self.splash:
+
+            self.splash.close()
+
+            self.splash.deleteLater()
+
+            self.splash = None
+
+    # ==========================================
+    # RUN APPLICATION
+    # ==========================================
+
+    def run(self):
+
+        self.splash.show()
+
+        sys.exit(
+            self.app.exec()
+        )
 
 
-app = QApplication(sys.argv)
+# ==========================================
+# ENTRY POINT
+# ==========================================
 
-splash = SplashScreen()
+def main():
 
-window = None
-
-
-def launch():
-
-    global window
-
-    splash.close()
-
-    window = MainWindow()
-
-    window.show()
+    NeuroApp().run()
 
 
-splash.finished.connect(launch)
+if __name__ == "__main__":
 
-splash.show()
-
-sys.exit(app.exec())
+    main()

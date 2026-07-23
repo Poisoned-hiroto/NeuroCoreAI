@@ -1,26 +1,38 @@
-import sys
 import os
-import threading
 
-project_root = os.path.dirname(
-    os.path.dirname(
-        os.path.dirname(
-            os.path.abspath(__file__)
-        )
-    )
+from PySide6.QtCore import (
+    Qt,
+    Signal,
+    QUrl,
+    QTimer
 )
 
-sys.path.append(project_root)
+from PySide6.QtWidgets import (
+    QWidget,
+    QVBoxLayout,
+    QMessageBox
+)
 
-from PySide6.QtCore import Qt, QUrl, Signal, QTimer
-from PySide6.QtWidgets import QWidget, QVBoxLayout
-from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput
-from PySide6.QtMultimediaWidgets import QVideoWidget
+from PySide6.QtMultimedia import (
+    QMediaPlayer,
+    QAudioOutput
+)
+
+from PySide6.QtMultimediaWidgets import (
+    QVideoWidget
+)
+
+from ui.qt.resources import animation
+from ui.qt.boot import BootWorker
 
 
 class SplashScreen(QWidget):
 
     finished = Signal()
+
+    # ==========================================
+    # INIT
+    # ==========================================
 
     def __init__(self):
 
@@ -28,96 +40,208 @@ class SplashScreen(QWidget):
 
         self.backend_ready = False
         self.video_finished = False
+        self.finished_emitted = False
 
-        # Small floating window
         self.setWindowFlags(
             Qt.FramelessWindowHint
         )
 
-        self.resize(960, 540)
+        self.setStyleSheet("""
+        QWidget{
+            background:#000000;
+        }
+        """)
 
-        self.move(
-            (self.screen().geometry().width() - self.width()) // 2,
-            (self.screen().geometry().height() - self.height()) // 2
-        )
+        self.resize(1280, 720)
+
+        self.center_window()
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
 
         self.video = QVideoWidget()
-        layout.addWidget(self.video)
 
-        self.player = QMediaPlayer()
+        self.video.setStyleSheet("""
+        background:#000000;
+        border:none;
+        """)
+
+        layout.addWidget(self.video)
 
         self.audio = QAudioOutput()
         self.audio.setVolume(1.0)
 
+        self.player = QMediaPlayer()
         self.player.setAudioOutput(self.audio)
         self.player.setVideoOutput(self.video)
 
-        video_path = os.path.join(
-            project_root,
-            "assets",
-            "intro.mp4"
+        self.player.mediaStatusChanged.connect(
+            self.video_status_changed
         )
+
+        self.player.errorOccurred.connect(
+            self.video_error
+        )
+
+        self.boot_worker = BootWorker()
+
+        self.boot_worker.finished.connect(
+            self.backend_loaded
+        )
+
+        self.boot_worker.failed.connect(
+            self.backend_failed
+        )
+
+        self.load_intro()
+
+        self.boot_worker.start()
+
+    # ==========================================
+    # CENTER
+    # ==========================================
+
+    def center_window(self):
+
+        screen = self.screen().availableGeometry()
+
+        self.move(
+
+            (screen.width() - self.width()) // 2,
+
+            (screen.height() - self.height()) // 2
+
+        )
+
+    # ==========================================
+    # LOAD INTRO
+    # ==========================================
+
+    def load_intro(self):
+
+        intro = animation("intro.mp4")
+
+        print(f"🎬 Intro : {intro}")
+
+        if not os.path.exists(intro):
+
+            QMessageBox.critical(
+
+                self,
+
+                "NeuroCoreAI",
+
+                f"Intro video not found:\n\n{intro}"
+
+            )
+
+            return
 
         self.player.setSource(
-            QUrl.fromLocalFile(video_path)
-        )
 
-        self.player.mediaStatusChanged.connect(
-            self.media_changed
-        )
+            QUrl.fromLocalFile(intro)
 
-        threading.Thread(
-            target=self.load_backend,
-            daemon=True
-        ).start()
+        )
 
         self.player.play()
 
-    # ===================================
+    # ==========================================
+    # BACKEND READY
+    # ==========================================
 
-    def load_backend(self):
-
-        print("🧠 Loading Backend...")
-
-        from core.bootstrap import assistant
-
-        self.assistant = assistant
-
-        self.backend_ready = True
+    def backend_loaded(self):
 
         print("✅ Backend Ready")
 
-    # ===================================
+        self.backend_ready = True
 
-    def media_changed(self, status):
+        self.check_finish()
 
-        if status == QMediaPlayer.EndOfMedia:
+    # ==========================================
+    # BACKEND FAILED
+    # ==========================================
 
-            print("🎬 Video Finished")
+    def backend_failed(self, error):
 
-            self.video_finished = True
+        self.player.stop()
 
-            self.check_finish()
+        QMessageBox.critical(
 
-    # ===================================
+            self,
+
+            "NeuroCoreAI",
+
+            error
+
+        )
+
+        self.close()
+
+    # ==========================================
+    # VIDEO STATUS
+    # ==========================================
+
+    def video_status_changed(self, status):
+
+        if status != QMediaPlayer.EndOfMedia:
+
+            return
+
+        print("🎬 Intro Finished")
+
+        self.video_finished = True
+
+        self.check_finish()
+
+    # ==========================================
+    # VIDEO ERROR
+    # ==========================================
+
+    def video_error(self, error, message):
+
+        print("=" * 60)
+        print("❌ Intro Video Error")
+        print(error)
+        print(message)
+        print("=" * 60)
+
+    # ==========================================
+    # READY?
+    # ==========================================
 
     def check_finish(self):
 
-        if self.backend_ready and self.video_finished:
+        if self.finished_emitted:
 
-            print("🚀 Launching Neuro...")
+            return
 
-            QTimer.singleShot(
-                100,
-                self.finish
-            )
+        if not self.backend_ready:
 
-    # ===================================
+            return
+
+        if not self.video_finished:
+
+            return
+
+        self.finished_emitted = True
+
+        print("🚀 Launching NeuroCoreAI...")
+
+        QTimer.singleShot(
+
+            150,
+
+            self.finish
+
+        )
+
+    # ==========================================
+    # FINISH
+    # ==========================================
 
     def finish(self):
+
+        self.player.stop()
 
         self.finished.emit()
 
