@@ -12,16 +12,8 @@ project_root = os.path.abspath(
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
-from PySide6.QtCore import (
-    Qt,
-    Slot
-)
-
-from PySide6.QtGui import (
-    QColor,
-    QFont,
-)
-
+from PySide6.QtCore import Qt, Slot
+from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QWidget,
     QLabel,
@@ -31,6 +23,9 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QFrame,
     QSizePolicy,
+    QDialog,
+    QRadioButton,
+    QButtonGroup,
 )
 
 from ui.qt.chat_widget import ChatWidget
@@ -39,823 +34,504 @@ from ui.qt.worker import AssistantWorker
 from ui.qt.controller import UIController
 
 
-class MainWindow(QWidget):
+class ThemeDialog(QDialog):
 
-    # ==========================================
-    # INIT
-    # ==========================================
+    def __init__(self, current_theme="advanced", parent=None):
+
+        super().__init__(parent)
+
+        self._theme = current_theme
+
+        self.setWindowTitle("Appearance")
+        self.setModal(True)
+        self.setFixedWidth(320)
+
+        root = QVBoxLayout(self)
+        root.setContentsMargins(18, 18, 18, 18)
+        root.setSpacing(14)
+
+        title = QLabel("Choose theme")
+        title.setFont(QFont("Segoe UI", 16, QFont.Bold))
+        root.addWidget(title)
+
+        self.dark_btn = QRadioButton("Dark")
+        self.light_btn = QRadioButton("Light")
+        self.advanced_btn = QRadioButton("Advanced")
+
+        group = QButtonGroup(self)
+        group.addButton(self.dark_btn)
+        group.addButton(self.light_btn)
+        group.addButton(self.advanced_btn)
+
+        if current_theme == "dark":
+            self.dark_btn.setChecked(True)
+        elif current_theme == "light":
+            self.light_btn.setChecked(True)
+        else:
+            self.advanced_btn.setChecked(True)
+
+        root.addWidget(self.dark_btn)
+        root.addWidget(self.light_btn)
+        root.addWidget(self.advanced_btn)
+
+        btn_row = QHBoxLayout()
+        btn_row.setSpacing(10)
+
+        cancel = QPushButton("Cancel")
+        apply_btn = QPushButton("Apply")
+
+        cancel.clicked.connect(self.reject)
+        apply_btn.clicked.connect(self.accept)
+
+        btn_row.addWidget(cancel)
+        btn_row.addWidget(apply_btn)
+        root.addLayout(btn_row)
+
+        self.setStyleSheet("""
+        QDialog {
+            background: #0b0b0d;
+            color: white;
+            font-family: 'Segoe UI';
+        }
+        QLabel {
+            color: white;
+        }
+        QRadioButton {
+            spacing: 10px;
+            padding: 8px 4px;
+        }
+        QPushButton {
+            min-height: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,25);
+            background: #17171a;
+            color: white;
+        }
+        QPushButton:hover {
+            border-color: #00ff8a;
+        }
+        """)
+
+    def selected_theme(self):
+        if self.dark_btn.isChecked():
+            return "dark"
+        if self.light_btn.isChecked():
+            return "light"
+        return "advanced"
+
+
+class MainWindow(QWidget):
 
     def __init__(self):
 
         super().__init__()
 
-        self.setWindowTitle("NeuroCoreAI")
-
+        self.setWindowTitle("NeuroVis ai")
         self.resize(1500, 900)
-
         self.setMinimumSize(1280, 820)
-
-        # ======================================
-        # THEME COLORS
-        # ======================================
-
-        self.theme = {
-
-            "idle": "#D9C84F",
-
-            "listening": "#2EFF9B",
-
-            "thinking": "#4C74FF",
-
-            "speaking": "#FF4A4A",
-
-            "offline": "#707070",
-
-            "sleeping": "#6EA8FF",
-
-        }
-
-        self.current_color = self.theme["idle"]
-
-        # ======================================
-        # WINDOW STYLE
-        # ======================================
-
         self.setObjectName("window")
 
-        self.setStyleSheet(f"""
+        self.theme_mode = "advanced"
+        self.current_state = "idle"
 
-        QWidget#window{{
-            background:#0B0B0D;
-            color:white;
-            font-family:'Segoe UI';
-        }}
-
-        QLabel{{
-            background:transparent;
-            color:white;
-        }}
-        """)
-        # ======================================
-        # MAIN LAYOUT
-        # ======================================
-
-        self.layout = QVBoxLayout(self)
-
-        self.layout.setContentsMargins(
-            22,
-            18,
-            22,
-            22
-        )
-
-        self.layout.setSpacing(22)
-
-        # ======================================
-        # HEADER
-        # ======================================
-
-        self.header = QFrame()
-
-        self.header.setObjectName("header")
-
-        self.header.setStyleSheet(f"""
-
-        QFrame#header{{
-
-            background:qlineargradient(
-                x1:0,y1:0,
-                x2:1,y2:0,
-                stop:0 #1A1A1F,
-                stop:0.5 #2A2C35,
-                stop:1 #1A1A1F
-            );
-
-            border-radius:28px;
-
-            border:1px solid rgba(255,255,255,18);
-
-        }}
-
-        """)
-
-        self.header_layout = QHBoxLayout(self.header)
-
-        self.header_layout.setContentsMargins(
-            28,
-            18,
-            28,
-            18
-        )
-
-        self.header_layout.setSpacing(25)
-
-        self.layout.addWidget(self.header)
-
-        # ======================================
-        # LOGO
-        # ======================================
-
-        self.logo = QLabel("🧠 NeuroCoreAI")
-
-        self.logo.setFont(
-            QFont(
-                "Segoe UI",
-                28,
-                QFont.Bold
-            )
-        )
-
-        self.header_layout.addWidget(
-            self.logo,
-            alignment=Qt.AlignLeft | Qt.AlignTop
-        )
-
-        self.header_layout.addStretch()
-
-        # ======================================
-        # CENTER
-        # ======================================
-
-        self.center = QVBoxLayout()
-
-        self.center.setSpacing(18)
-
-        self.center.setAlignment(Qt.AlignCenter)
-
-        self.header_layout.addLayout(
-            self.center,
-            stretch=1
-        )
-
-        self.title = QLabel("🧠 NeuroCoreAI")
-
-        self.title.setAlignment(Qt.AlignCenter)
-
-        self.title.setFont(
-            QFont(
-                "Segoe UI",
-                30,
-                QFont.Bold
-            )
-        )
-
-        self.center.addWidget(self.title)
-
-        # ======================================
-        # MODE SWITCH
-        # ======================================
-
-        self.mode_frame = QFrame()
-
-        self.mode_frame.setObjectName("modeFrame")
-
-        self.mode_frame.setStyleSheet("""
-
-        QFrame#modeFrame{
-
-            background:#202026;
-
-            border-radius:32px;
-
-            border:1px solid rgba(255,255,255,20);
-
+        self.state_colors = {
+            "idle": "#00ff8a",
+            "listening": "#00ff8a",
+            "thinking": "#2f9cff",
+            "speaking": "#ff4a4a",
+            "sleeping": "#6ea8ff",
+            "offline": "#707070",
         }
 
-        """)
+        self.theme_presets = {
+            "dark": {
+                "window_bg": "#000000",
+                "panel_bg": "#0b0b0d",
+                "panel_bg_2": "#101013",
+                "text": "#f5f5f5",
+                "muted": "#a7a7a7",
+                "border": "rgba(255,255,255,18)",
+                "accent": "#00ff8a",
+                "button_bg": "#111114",
+            },
+            "light": {
+                "window_bg": "#000000",
+                "panel_bg": "#f7f8fb",
+                "panel_bg_2": "#ffffff",
+                "text": "#101214",
+                "muted": "#50555d",
+                "border": "rgba(0,0,0,16)",
+                "accent": "#00b37a",
+                "button_bg": "#ffffff",
+            },
+            "advanced": {
+                "window_bg": "#000000",
+                "panel_bg": "#0b0b0d",
+                "panel_bg_2": "#101013",
+                "text": "#f5f5f5",
+                "muted": "#a7a7a7",
+                "border": "rgba(255,255,255,18)",
+                "accent": "#00ff8a",
+                "button_bg": "#111114",
+            },
+        }
 
+        self.current_accent = self.theme_presets[self.theme_mode]["accent"]
+
+        self.root = QVBoxLayout(self)
+        self.root.setContentsMargins(16, 14, 16, 16)
+        self.root.setSpacing(14)
+
+        self.hero = QFrame()
+        self.hero.setObjectName("hero")
+        self.hero.setMinimumHeight(290)
+
+        hero_layout = QHBoxLayout(self.hero)
+        hero_layout.setContentsMargins(10, 6, 10, 6)
+        hero_layout.setSpacing(18)
+
+        self.left_panel = QWidget()
+        self.left_panel.setFixedWidth(320)
+        left_layout = QVBoxLayout(self.left_panel)
+        left_layout.setContentsMargins(0, 0, 0, 0)
+        left_layout.setSpacing(14)
+
+        brand_row = QHBoxLayout()
+        brand_row.setContentsMargins(0, 0, 0, 0)
+        brand_row.setSpacing(12)
+
+        self.brand_icon = QLabel("🧠")
+        self.brand_icon.setFont(QFont("Segoe UI", 30, QFont.Bold))
+
+        self.brand_name = QLabel("NeuroVis ai")
+        self.brand_name.setFont(QFont("Segoe UI", 24, QFont.Bold))
+
+        brand_row.addWidget(self.brand_icon)
+        brand_row.addWidget(self.brand_name)
+        brand_row.addStretch()
+        left_layout.addLayout(brand_row)
+
+        self.settings_btn = QPushButton("⚙")
+        self.settings_btn.setObjectName("settingsBtn")
+        self.settings_btn.setCursor(Qt.PointingHandCursor)
+        self.settings_btn.setFixedSize(52, 52)
+        self.settings_btn.clicked.connect(self.open_settings)
+
+        left_layout.addWidget(self.settings_btn, alignment=Qt.AlignLeft)
+
+        self.mode_frame = QFrame()
+        self.mode_frame.setObjectName("modeFrame")
         mode_layout = QHBoxLayout(self.mode_frame)
-
-        mode_layout.setContentsMargins(
-            8,
-            8,
-            8,
-            8
-        )
-
+        mode_layout.setContentsMargins(10, 10, 10, 10)
         mode_layout.setSpacing(10)
 
-        self.audio_btn = QPushButton("🎙  Audio")
+        self.audio_btn = QPushButton("Audio")
+        self.audio_btn.setObjectName("modeBtn")
+        self.audio_btn.setCheckable(True)
+        self.audio_btn.setCursor(Qt.PointingHandCursor)
 
-        self.text_btn = QPushButton("💬  Text")
-
-        for button in (
-            self.audio_btn,
-            self.text_btn
-        ):
-
-            button.setCheckable(True)
-
-            button.setCursor(Qt.PointingHandCursor)
-
-            button.setMinimumWidth(180)
-
-            button.setMinimumHeight(56)
+        self.text_btn = QPushButton("Text")
+        self.text_btn.setObjectName("modeBtn")
+        self.text_btn.setCheckable(True)
+        self.text_btn.setCursor(Qt.PointingHandCursor)
 
         self.audio_btn.setChecked(True)
 
         mode_layout.addWidget(self.audio_btn)
-
         mode_layout.addWidget(self.text_btn)
 
-        self.center.addWidget(
-            self.mode_frame,
-            alignment=Qt.AlignCenter
-        )
+        left_layout.addWidget(self.mode_frame)
+        left_layout.addStretch()
 
-        # ======================================
-        # RIGHT PANEL
-        # ======================================
-
-        self.right_panel = QVBoxLayout()
-
-        self.right_panel.setAlignment(
-            Qt.AlignTop |
-            Qt.AlignHCenter
-        )
-
-        self.right_panel.setSpacing(12)
-
-        self.header_layout.addLayout(
-            self.right_panel
-        )
-
-        # ======================================
-        # ORB PANEL
-        # ======================================
-
-        self.orb_panel = QFrame()
-
-        self.orb_panel.setObjectName("orbPanel")
-
-        self.orb_panel.setStyleSheet("""
-
-        QFrame#orbPanel{
-
-            background:#050505;
-
-            border-radius:28px;
-
-            border:1px solid rgba(255,255,255,25);
-
-        }
-
-        """)
-
-        orb_layout = QVBoxLayout(self.orb_panel)
-
-        orb_layout.setContentsMargins(
-            12,
-            12,
-            12,
-            12
-        )
-
-        orb_layout.setSpacing(10)
+        self.center_panel = QWidget()
+        center_layout = QVBoxLayout(self.center_panel)
+        center_layout.setContentsMargins(0, 0, 0, 0)
+        center_layout.setSpacing(0)
 
         self.orb = VideoOrbWidget()
+        self.orb.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
+        self.orb.setFixedSize(300, 300)
 
-        self.orb.setSizePolicy(
-            QSizePolicy.Fixed,
-            QSizePolicy.Fixed
-        )
+        center_layout.addStretch()
+        center_layout.addWidget(self.orb, alignment=Qt.AlignCenter)
+        center_layout.addStretch()
 
-        orb_layout.addWidget(
-            self.orb,
-            alignment=Qt.AlignCenter
-        )
+        self.right_panel = QWidget()
+        self.right_panel.setFixedWidth(280)
+        right_layout = QVBoxLayout(self.right_panel)
+        right_layout.setContentsMargins(0, 0, 0, 0)
+        right_layout.setSpacing(14)
 
-        self.status = QLabel("Listening")
+        self.status_card = QFrame()
+        self.status_card.setObjectName("statusCard")
+        status_layout = QVBoxLayout(self.status_card)
+        status_layout.setContentsMargins(18, 18, 18, 18)
+        status_layout.setSpacing(10)
 
-        self.status.setAlignment(Qt.AlignCenter)
+        status_head = QHBoxLayout()
+        status_head.setContentsMargins(0, 0, 0, 0)
+        status_head.setSpacing(8)
 
-        self.status.setFont(
-            QFont(
-                "Segoe UI",
-                12
-            )
-        )
+        self.status_dot = QLabel("●")
+        self.status_dot.setFont(QFont("Segoe UI", 16, QFont.Bold))
 
-        orb_layout.addWidget(
-            self.status
-        )
+        self.status = QLabel("Status: Listening")
+        self.status.setFont(QFont("Segoe UI", 15))
 
-        self.right_panel.addWidget(
-            self.orb_panel
-        )
-            # ======================================
-        # CHAT PANEL
-        # ======================================
+        status_head.addWidget(self.status_dot)
+        status_head.addWidget(self.status)
+        status_head.addStretch()
+
+        self.model_label = QLabel("Neural Engine")
+        self.cpu_label = QLabel("CPU 12%")
+        self.ram_label = QLabel("RAM 3.1GB")
+
+        for lbl in (self.model_label, self.cpu_label, self.ram_label):
+            lbl.setFont(QFont("Segoe UI", 13))
+            lbl.setStyleSheet("background: transparent;")
+
+        status_layout.addLayout(status_head)
+        status_layout.addSpacing(10)
+        status_layout.addWidget(self.model_label)
+        status_layout.addWidget(self.cpu_label)
+        status_layout.addWidget(self.ram_label)
+        status_layout.addStretch()
+
+        right_layout.addWidget(self.status_card)
+        right_layout.addStretch()
+
+        hero_layout.addWidget(self.left_panel)
+        hero_layout.addWidget(self.center_panel, stretch=1)
+        hero_layout.addWidget(self.right_panel)
 
         self.chat_panel = QFrame()
-
         self.chat_panel.setObjectName("chatPanel")
-
-        self.chat_panel.setStyleSheet("""
-
-        QFrame#chatPanel{
-
-            background:rgba(25,25,30,220);
-
-            border-radius:30px;
-
-            border:1px solid rgba(255,255,255,20);
-
-        }
-
-        """)
-
         chat_panel_layout = QVBoxLayout(self.chat_panel)
-
-        chat_panel_layout.setContentsMargins(
-            22,
-            22,
-            22,
-            20
-        )
-
-        chat_panel_layout.setSpacing(18)
-
-        self.layout.addWidget(
-            self.chat_panel,
-            stretch=1
-        )
-
-        # ======================================
-        # CHAT HEADER
-        # ======================================
-
-        self.chat_title = QLabel("Conversation")
-
-        self.chat_title.setFont(
-            QFont(
-                "Segoe UI",
-                18,
-                QFont.Bold
-            )
-        )
-
-        self.chat_title.setStyleSheet("""
-
-        QLabel{
-
-            color:white;
-
-            padding-left:8px;
-
-        }
-
-        """)
-
-        chat_panel_layout.addWidget(
-            self.chat_title
-        )
-
-        # ======================================
-        # CHAT AREA
-        # ======================================
+        chat_panel_layout.setContentsMargins(18, 18, 18, 16)
+        chat_panel_layout.setSpacing(14)
 
         self.chat = ChatWidget()
-
         self.chat.setObjectName("chatWidget")
+        self.chat.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
 
-        self.chat.setStyleSheet("""
-
-        QWidget{
-
-            background:transparent;
-
-            border:none;
-
-        }
-
-        """)
-
-        chat_panel_layout.addWidget(
-            self.chat,
-            stretch=1
-        )
-
-        # ======================================
-        # INPUT CONTAINER
-        # ======================================
+        chat_panel_layout.addWidget(self.chat, stretch=1)
 
         self.input_frame = QFrame()
-
         self.input_frame.setObjectName("inputFrame")
-
-        self.input_frame.setStyleSheet("""
-
-        QFrame#inputFrame{
-
-            background:#18181D;
-
-            border-radius:24px;
-
-            border:1px solid rgba(255,255,255,18);
-
-        }
-
-        """)
-
-        input_layout = QHBoxLayout(
-            self.input_frame
-        )
-
-        input_layout.setContentsMargins(
-            14,
-            10,
-            10,
-            10
-        )
-
+        input_layout = QHBoxLayout(self.input_frame)
+        input_layout.setContentsMargins(14, 10, 10, 10)
         input_layout.setSpacing(12)
 
-        chat_panel_layout.addWidget(
-            self.input_frame
-        )
-
-        # ======================================
-        # INPUT BOX
-        # ======================================
+        self.plus_btn = QPushButton("+")
+        self.plus_btn.setObjectName("plusBtn")
+        self.plus_btn.setCursor(Qt.PointingHandCursor)
+        self.plus_btn.setFixedSize(52, 52)
+        self.plus_btn.clicked.connect(self.input_focus)
 
         self.input = QLineEdit()
-
-        self.input.setPlaceholderText(
-            "Ask Neuro anything..."
-        )
-
+        self.input.setPlaceholderText("Type your message...")
         self.input.setEnabled(False)
+        self.input.setMinimumHeight(52)
 
-        self.input.setMinimumHeight(56)
+        self.mic_btn = QPushButton("🎤")
+        self.mic_btn.setObjectName("micBtn")
+        self.mic_btn.setCursor(Qt.PointingHandCursor)
+        self.mic_btn.setFixedSize(52, 52)
+        self.mic_btn.clicked.connect(self.controller_audio_mode)
 
-        self.input.setStyleSheet("""
-
-        QLineEdit{
-
-            background:transparent;
-
-            border:none;
-
-            color:white;
-
-            font-size:16px;
-
-            padding-left:10px;
-
-        }
-
-        """)
-
-        input_layout.addWidget(
-            self.input,
-            stretch=1
-        )
-
-        # ======================================
-        # SEND BUTTON
-        # ======================================
-
-        self.send_btn = QPushButton("➜")
-
+        self.send_btn = QPushButton("Send ➜")
+        self.send_btn.setObjectName("sendBtn")
         self.send_btn.setEnabled(False)
+        self.send_btn.setCursor(Qt.PointingHandCursor)
+        self.send_btn.setFixedHeight(52)
 
-        self.send_btn.setFixedSize(
-            58,
-            58
-        )
+        input_layout.addWidget(self.plus_btn)
+        input_layout.addWidget(self.input, stretch=1)
+        input_layout.addWidget(self.mic_btn)
+        input_layout.addWidget(self.send_btn)
 
-        self.send_btn.setCursor(
-            Qt.PointingHandCursor
-        )
+        chat_panel_layout.addWidget(self.input_frame)
 
-        self.send_btn.setStyleSheet(f"""
-
-        QPushButton{{
-
-            background:{self.current_color};
-
-            border:none;
-
-            border-radius:29px;
-
-            color:white;
-
-            font-size:22px;
-
-            font-weight:bold;
-
-        }}
-
-        QPushButton:hover{{
-
-            background:{self.current_color};
-
-        }}
-
-        """)
-
-        input_layout.addWidget(
-            self.send_btn
-        )
-
-        # ======================================
-        # WORKER
-        # ======================================
+        self.root.addWidget(self.hero)
+        self.root.addWidget(self.chat_panel, stretch=1)
 
         self.worker = AssistantWorker()
+        self.controller = UIController(self, self.worker)
 
-        # ======================================
-        # CONTROLLER
-        # ======================================
+        self.audio_btn.clicked.connect(self.controller.enable_audio)
+        self.text_btn.clicked.connect(self.controller.enable_text)
+        self.send_btn.clicked.connect(self.controller.send_text)
+        self.input.returnPressed.connect(self.controller.send_text)
 
-        self.controller = UIController(
-            self,
-            self.worker
-        )
-        # ======================================
-        # SIGNAL CONNECTIONS
-        # ======================================
+        self.worker.user_signal.connect(self.chat.add_user)
+        self.worker.neuro_signal.connect(self.chat.add_neuro)
+        self.worker.status_signal.connect(self.update_status)
+        self.worker.orb_signal.connect(self.update_orb)
+        self.worker.theme_signal.connect(self.sync_theme)
 
-        self.audio_btn.clicked.connect(
-            self.controller.enable_audio
-        )
+        self.apply_theme(self.current_state)
+        self.input_focus()
 
-        self.text_btn.clicked.connect(
-            self.controller.enable_text
-        )
+    def input_focus(self):
+        self.input.setFocus()
 
-        self.send_btn.clicked.connect(
-            self.controller.send_text
-        )
+    def controller_audio_mode(self):
+        self.controller.enable_audio()
 
-        self.input.returnPressed.connect(
-            self.controller.send_text
-        )
+    def open_settings(self):
+        dialog = ThemeDialog(self.theme_mode, self)
+        if dialog.exec():
+            self.theme_mode = dialog.selected_theme()
+            self.apply_theme(self.current_state)
+            self.sync_theme(self.current_state)
 
-        self.worker.user_signal.connect(
-            self.chat.add_user
-        )
-
-        self.worker.neuro_signal.connect(
-            self.chat.add_neuro
-        )
-
-        self.worker.status_signal.connect(
-            self.update_status
-        )
-
-        self.worker.orb_signal.connect(
-            self.update_orb
-        )
-
-        # ======================================
-        # STATE COLORS
-        # ======================================
-
-        self.state_colors = {
-
-            "idle": "#FFD54A",          # Yellow
-
-            "listening": "#32D74B",     # Green
-
-            "thinking": "#1E71DE",      # Blue
-
-            "speaking": "#FF2121"       # Red
-
+    def theme_values(self, state):
+        preset = self.theme_presets[self.theme_mode]
+        if self.theme_mode == "advanced":
+            accent = self.state_colors.get(state, preset["accent"])
+        else:
+            accent = preset["accent"]
+        return {
+            **preset,
+            "accent": accent,
         }
 
-        self.current_color = self.state_colors["idle"]
-
-        self.apply_theme(self.current_color)
-
-    # ======================================
-    # APPLY THEME
-    # ======================================
-
-    def apply_theme(self, color):
-
-        self.current_color = color
+    def apply_theme(self, state="idle"):
+        values = self.theme_values(state)
+        self.current_accent = values["accent"]
 
         self.setStyleSheet(f"""
-
-        QWidget{{
-
-            background:#090909;
-
-            color:white;
-
-            font-family:'Segoe UI';
-
+        QWidget#window {{
+            background: {values["window_bg"]};
+            color: {values["text"]};
+            font-family: 'Segoe UI';
         }}
-
-        QPushButton{{
-
-            background:#222222;
-
-            color:white;
-
-            border:none;
-
-            border-radius:18px;
-
-            padding:14px;
-
-            font-size:15px;
-
+        QWidget {{
+            color: {values["text"]};
+            background: transparent;
         }}
-
-        QPushButton:hover{{
-
-            background:#2B2B2B;
-
+        QFrame#hero {{
+            background: transparent;
+            border: none;
         }}
-
-        QPushButton:checked{{
-
-            background:{color};
-
+        QFrame#chatPanel {{
+            background: {values["panel_bg"]};
+            border: 1px solid {values["border"]};
+            border-radius: 28px;
         }}
-
-        QLabel{{
-
-            color:white;
-
-            background:transparent;
-
+        QFrame#inputFrame {{
+            background: {values["panel_bg_2"]};
+            border: 1px solid {values["border"]};
+            border-radius: 22px;
         }}
-
+        QFrame#modeFrame {{
+            background: {values["panel_bg_2"]};
+            border: 1px solid {values["border"]};
+            border-radius: 22px;
+        }}
+        QFrame#statusCard {{
+            background: {values["panel_bg"]};
+            border: 1px solid {values["border"]};
+            border-radius: 24px;
+        }}
+        QLabel {{
+            color: {values["text"]};
+        }}
+        QLabel#statusDot {{
+            color: {values["accent"]};
+        }}
+        QPushButton {{
+            background: {values["button_bg"]};
+            color: {values["text"]};
+            border: 1px solid {values["border"]};
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 14px;
+        }}
+        QPushButton:hover {{
+            border-color: {values["accent"]};
+        }}
+        QPushButton:checked {{
+            background: {values["accent"]};
+            color: {values["window_bg"]};
+            border-color: {values["accent"]};
+        }}
+        QPushButton#settingsBtn {{
+            font-size: 20px;
+            padding: 0px;
+        }}
+        QPushButton#plusBtn,
+        QPushButton#micBtn {{
+            padding: 0px;
+            font-size: 18px;
+        }}
+        QPushButton#sendBtn {{
+            font-size: 15px;
+            font-weight: 600;
+            padding: 0px 20px;
+        }}
+        QPushButton#modeBtn {{
+            min-height: 42px;
+            padding: 8px 14px;
+        }}
+        QLineEdit {{
+            background: transparent;
+            border: none;
+            color: {values["text"]};
+            font-size: 16px;
+            padding-left: 8px;
+        }}
         """)
 
-        self.header.setStyleSheet(f"""
-
-        QFrame#header{{
-
-            background:qlineargradient(
-
-                x1:0,y1:0,
-
-                x2:1,y2:0,
-
-                stop:0 #151515,
-
-                stop:0.5 {color},
-
-                stop:1 #151515
-
-            );
-
-            border-radius:28px;
-
-            border:1px solid rgba(255,255,255,20);
-
-        }}
-
-        """)
-
-        self.chat_panel.setStyleSheet(f"""
-
-        QFrame#chatPanel{{
-
-            background:#131313;
-
-            border-radius:30px;
-
-            border:2px solid {color};
-
-        }}
-
-        """)
-
-        self.orb_panel.setStyleSheet(f"""
-
-        QFrame#orbPanel{{
-
-            background:#050505;
-
-            border-radius:28px;
-
-            border:2px solid {color};
-
-        }}
-
-        """)
-
-        self.mode_frame.setStyleSheet(f"""
-
-        QFrame#modeFrame{{
-
-            background:#1A1A1A;
-
-            border-radius:30px;
-
-            border:1px solid {color};
-
-        }}
-
-        """)
-
-        self.input_frame.setStyleSheet(f"""
-
-        QFrame#inputFrame{{
-
-            background:#171717;
-
-            border-radius:24px;
-
-            border:1px solid {color};
-
-        }}
-
-        """)
-
-        self.send_btn.setStyleSheet(f"""
-
-        QPushButton{{
-
-            background:{color};
-
-            border:none;
-
-            border-radius:29px;
-
-            color:white;
-
-            font-size:22px;
-
-            font-weight:bold;
-
-        }}
-
-        QPushButton:hover{{
-
-            background:{color};
-
-        }}
-
-        """)
-        # ======================================
-    # UPDATE STATUS
-    # ======================================
+        self.status_dot.setStyleSheet(f"color: {values['accent']};")
+        self.brand_icon.setStyleSheet(f"color: {values['accent']};")
+        self.settings_btn.setStyleSheet(
+            f"QPushButton#settingsBtn {{ background: {values['panel_bg_2']}; color: {values['accent']}; }}"
+        )
+        self.plus_btn.setStyleSheet(
+            f"QPushButton#plusBtn {{ background: {values['panel_bg_2']}; color: {values['accent']}; }}"
+        )
+        self.mic_btn.setStyleSheet(
+            f"QPushButton#micBtn {{ background: {values['panel_bg_2']}; color: {values['accent']}; }}"
+        )
+        self.send_btn.setStyleSheet(
+            f"QPushButton#sendBtn {{ background: {values['accent']}; color: {values['window_bg']}; }}"
+        )
+        self.chat.update_accent(values["accent"])
 
     @Slot(str)
     def update_status(self, state):
-
-        self.status.setText(state)
-
-    # ======================================
-    # UPDATE ORB
-    # ======================================
+        self.status.setText(f"Status: {state}")
+        self.status_dot.setText("●")
+        if self.theme_mode != "advanced":
+            values = self.theme_values(state)
+            self.status_dot.setStyleSheet(f"color: {values['accent']};")
 
     @Slot(str)
     def update_orb(self, state):
-
+        self.current_state = state
         self.orb.set_state(state)
+        if self.theme_mode == "advanced":
+            self.apply_theme(state)
 
-        color = self.state_colors.get(
-            state,
-            self.state_colors["idle"]
-        )
-
-        self.apply_theme(color)
-    
-        self.chat.update_accent(color)
-
-    # ======================================
-    # START ASSISTANT
-    # ======================================
+    @Slot(str)
+    def sync_theme(self, state):
+        if self.theme_mode == "advanced":
+            self.apply_theme(state)
 
     def start_assistant(self):
-
-        if self.worker.isRunning():
-
-            return
-
-        self.worker.start()
-
-    # ======================================
-    # CLOSE EVENT
-    # ======================================
+        if not self.worker.isRunning():
+            self.worker.start()
 
     def closeEvent(self, event):
-
         try:
-
             if self.worker.isRunning():
-
                 self.worker.stop()
-
                 self.worker.wait(3000)
-
         except Exception as e:
-
             print(f"Worker Shutdown Error: {e}")
-
         try:
-
             self.orb.stop()
-
         except Exception:
             pass
-
         event.accept()

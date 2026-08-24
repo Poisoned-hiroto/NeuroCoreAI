@@ -5,7 +5,7 @@ brain = Brain()
 memory = MemoryManager()
 
 print("=" * 40)
-print("        NeuroCoreAI v0.3")
+print("        NeuroVisAI v0.3")
 print("=" * 40)
 
 remember_patterns = [
@@ -56,7 +56,7 @@ while True:
     context = "\n".join(memory.load())
 
     prompt = f"""
-You are NeuroCoreAI.
+You are NeuroVisAI.
 
 User Memories:
 {context}

@@ -103,20 +103,13 @@ class Assistant:
 
             print("❌ Ollama is not running.")
 
-            return False
+            return None
 
-        greeting = random.choice(
-            self.greetings
-        )
+        greeting = random.choice(self.greetings)
 
         print(f"🤖 Neuro: {greeting}")
 
-        self.speak(greeting)
-
-        time.sleep(0.3)
-
-        return True
-
+        return greeting
     # ==========================================
     # STATE
     # ==========================================

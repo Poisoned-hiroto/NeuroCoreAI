@@ -6,6 +6,10 @@ from pykokoro import build_pipeline, PipelineConfig
 
 class TTS:
 
+    # ==================================
+    # INIT
+    # ==================================
+
     def __init__(self):
 
         print("🔊 Loading Kokoro...")
@@ -18,9 +22,25 @@ class TTS:
 
         self.queue = queue.Queue()
 
-        # True when NOT speaking
+        # ----------------------------------
+        # SPEECH STATE
+        # ----------------------------------
+
         self.finished = threading.Event()
         self.finished.set()
+
+        self.is_speaking = False
+
+        # ----------------------------------
+        # CALLBACKS
+        # ----------------------------------
+
+        self.on_start = None
+        self.on_finish = None
+
+        # ----------------------------------
+        # WORKER THREAD
+        # ----------------------------------
 
         threading.Thread(
             target=self.worker,
@@ -29,6 +49,8 @@ class TTS:
 
         print("✅ Kokoro Ready.")
 
+    # ==================================
+    # WORKER
     # ==================================
 
     def worker(self):
@@ -41,13 +63,24 @@ class TTS:
 
             try:
 
-                if text:
+                if not text:
 
-                    print(f"🔊 Neuro: {text}")
+                    continue
 
-                    result = self.pipeline.run(text)
+                print(f"🔊 Neuro: {text}")
 
-                    result.play()
+                self.is_speaking = True
+
+                if callable(self.on_start):
+
+                    try:
+                        self.on_start()
+                    except Exception as e:
+                        print("TTS on_start:", e)
+
+                result = self.pipeline.run(text)
+
+                result.play()
 
             except Exception as e:
 
@@ -55,25 +88,49 @@ class TTS:
 
             finally:
 
+                self.is_speaking = False
+
+                if callable(self.on_finish):
+
+                    try:
+                        self.on_finish()
+                    except Exception as e:
+                        print("TTS on_finish:", e)
+
                 self.finished.set()
 
                 self.queue.task_done()
 
     # ==================================
+    # SPEAK
+    # ==================================
 
     def speak(self, text):
 
         if not text:
+
             return
 
         self.queue.put(str(text))
 
+    # ==================================
+    # WAIT
     # ==================================
 
     def wait_until_done(self):
 
         self.finished.wait()
 
+    # ==================================
+    # STATUS
+    # ==================================
+
+    def speaking(self):
+
+        return self.is_speaking
+
+    # ==================================
+    # STOP
     # ==================================
 
     def stop(self):
@@ -83,8 +140,9 @@ class TTS:
             try:
 
                 self.queue.get_nowait()
+
                 self.queue.task_done()
 
-            except:
+            except Exception:
 
                 break

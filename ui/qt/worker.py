@@ -10,13 +10,9 @@ class AssistantWorker(QThread):
     # ==========================================
 
     user_signal = Signal(str)
-
     neuro_signal = Signal(str)
-
     status_signal = Signal(str)
-
     orb_signal = Signal(str)
-
     theme_signal = Signal(str)
 
     # ==========================================
@@ -29,7 +25,18 @@ class AssistantWorker(QThread):
 
         self.running = True
 
+        # Audio mode is default
         self.audio_enabled = True
+
+        # True while Neuro is speaking
+        self.speaking = False
+
+        # --------------------------------------
+        # Connect TTS callbacks
+        # --------------------------------------
+
+        assistant.voice.tts.on_start = self.tts_started
+        assistant.voice.tts.on_finish = self.tts_finished
 
     # ==========================================
     # UI STATE
@@ -54,20 +61,39 @@ class AssistantWorker(QThread):
         }
 
         self.status_signal.emit(
-
             names.get(
-
                 state,
-
                 state.capitalize()
-
             )
-
         )
 
         self.orb_signal.emit(state)
 
         self.theme_signal.emit(state)
+
+    # ==========================================
+    # TTS CALLBACKS
+    # ==========================================
+
+    def tts_started(self):
+
+        self.speaking = True
+
+        self.set_state("speaking")
+
+    # ------------------------------------------
+
+    def tts_finished(self):
+
+        self.speaking = False
+
+        if self.audio_enabled:
+
+            self.set_state("listening")
+
+        else:
+
+            self.set_state("idle")
 
     # ==========================================
     # AUDIO MODE
@@ -79,13 +105,17 @@ class AssistantWorker(QThread):
 
         assistant.enable_audio_mode()
 
-    # ==========================================
+        self.set_state("idle")
+
+    # ------------------------------------------
 
     def disable_audio(self):
 
         self.audio_enabled = False
 
         assistant.enable_text_mode()
+
+        self.set_state("idle")
 
     # ==========================================
     # STOP
@@ -102,7 +132,8 @@ class AssistantWorker(QThread):
         except Exception as e:
 
             print(f"Shutdown Error: {e}")
-            # ==========================================
+
+    # ==========================================
     # TEXT MODE
     # ==========================================
 
@@ -129,39 +160,50 @@ class AssistantWorker(QThread):
         reply = assistant.process(text)
 
         # --------------------------------------
-        # Assistant Reply
+        # Reply
         # --------------------------------------
 
         self.neuro_signal.emit(reply)
 
         # --------------------------------------
-        # Speaking
-        # --------------------------------------
-
-        self.set_state("speaking")
-
-        self.msleep(120)
-
-        assistant.speak(reply)
-
-        # --------------------------------------
-        # Back to Idle
+        # IMPORTANT
+        # Text mode NEVER speaks.
         # --------------------------------------
 
         self.set_state("idle")
-        # ==========================================
+
+    # ==========================================
+    # STARTUP GREETING
+    # ==========================================
+
+    def startup_greeting(self):
+
+        greeting = assistant.startup()
+
+        if not greeting:
+
+            return
+
+        self.neuro_signal.emit(greeting)
+
+        assistant.speak(greeting)
+    # ==========================================
     # MAIN LOOP
     # ==========================================
 
     def run(self):
 
-        self.set_state("idle")
+        # -----------------------------
+        # Startup Greeting
+        # -----------------------------
+
+        self.startup_greeting()
 
         while self.running:
 
-            # --------------------------------------
+            # ----------------------------------
             # TEXT MODE
-            # --------------------------------------
+            # ----------------------------------
 
             if not self.audio_enabled:
 
@@ -169,9 +211,9 @@ class AssistantWorker(QThread):
 
                 continue
 
-            # --------------------------------------
+            # ----------------------------------
             # WAIT FOR WAKE WORD
-            # --------------------------------------
+            # ----------------------------------
 
             self.set_state("listening")
 
@@ -179,31 +221,32 @@ class AssistantWorker(QThread):
 
             if not heard:
 
+                self.set_state("idle")
+
                 continue
 
             if not assistant.wake_detected(heard):
 
                 continue
 
-            # --------------------------------------
+            # ----------------------------------
             # WAKE RESPONSE
-            # --------------------------------------
+            # ----------------------------------
 
-            reply = "Yes?"
+            wake_reply = "Yes?"
 
-            self.neuro_signal.emit(reply)
+            self.neuro_signal.emit(wake_reply)
 
-            self.set_state("speaking")
+            assistant.speak(wake_reply)
 
-            self.msleep(120)
+            # Wait until speech finishes
+            while self.speaking and self.running:
 
-            assistant.speak(reply)
+                self.msleep(25)
 
-            self.set_state("idle")
-
-            # --------------------------------------
+            # ----------------------------------
             # CONVERSATION LOOP
-            # --------------------------------------
+            # ----------------------------------
 
             while self.running and self.audio_enabled:
 
@@ -213,11 +256,13 @@ class AssistantWorker(QThread):
 
                 if not command:
 
-                    break
+                    self.set_state("idle")
 
-                # ----------------------------------
-                # SLEEP COMMAND
-                # ----------------------------------
+                    continue
+
+                # ------------------------------
+                # Sleep Command
+                # ------------------------------
 
                 if assistant.sleep_detected(command):
 
@@ -227,44 +272,40 @@ class AssistantWorker(QThread):
 
                     break
 
-                # ----------------------------------
-                # USER MESSAGE
-                # ----------------------------------
+                # ------------------------------
+                # User Message
+                # ------------------------------
 
                 self.user_signal.emit(command)
 
-                # ----------------------------------
-                # THINKING
-                # ----------------------------------
+                # ------------------------------
+                # Thinking
+                # ------------------------------
 
                 self.set_state("thinking")
 
                 reply = assistant.process(command)
 
-                # ----------------------------------
-                # ASSISTANT REPLY
-                # ----------------------------------
+                # ------------------------------
+                # Assistant Reply
+                # ------------------------------
 
                 self.neuro_signal.emit(reply)
 
-                # ----------------------------------
-                # SPEAKING
-                # ----------------------------------
-
-                self.set_state("speaking")
-
-                self.msleep(120)
+                # ------------------------------
+                # Speak
+                # ------------------------------
 
                 assistant.speak(reply)
 
-                # ----------------------------------
-                # IDLE
-                # ----------------------------------
+                # Stay responsive while speaking
+                while self.speaking and self.running:
 
-                self.set_state("idle")
+                    self.msleep(25)
 
         self.set_state("offline")
-        # ==========================================
+
+    # ==========================================
     # INFO
     # ==========================================
 

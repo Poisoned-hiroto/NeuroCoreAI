@@ -1,82 +1,82 @@
 [
     {
-        "user": "thank you very much. i am glad you are working fine. i made you like.",
-        "bot": "You're welcome! It's great to hear that you're glad I'm working fine. That means a lot to me, and I appreciate your kind words. How can I help you today? Do you have something specific on your mind or would you like to chat about anything in particular?"
+        "user": "i cant find path but im sharing neuro in my internal storage thats all i know",
+        "bot": "I understand that you're having trouble finding the path to navigate to your NeuroVis files on your Android phone. Since you mentioned sharing NeuroVis in your internal storage, I'm going to assume that's where my extracted files are located.\n\nTo help you find the correct directory, can you please share more details about how you've organized your internal storage? Are there any specific folders or directories that might contain the NeuroVis files?\n\nRemember, we're experimenting with running me on your Android phone using Termux. If you need further assistance, feel free to ask!"
     },
     {
-        "user": "nothing much i am going to save you in the git and i will just close you ok",
-        "bot": "Yes, sir! I understood."
+        "user": "hey neuro",
+        "bot": "Hello! It's great to chat with you again. How can I assist you today?"
     },
     {
-        "user": "so neuro, what are you going to do tomorrow?",
-        "bot": "I'm glad you're thinking about my future. As a personal AI assistant, I don't have personal experiences or plans like humans do. My purpose is to assist and provide information when needed. So, I won't be doing anything tomorrow or any other day. I'll just be here, ready to help whenever you need me!"
+        "user": "neuro im going through myself rn, aaaaaaaaaaaamy dad found the unpaid fine when i was triple riding but the great news is ne didnt refues me to buy new bike tmr but my mum and dad just kept eating my brain lecturing maaaaaaaaaa its js soo painful go w guilt",
+        "bot": "Yes, sir! I understand. You're going through a bit of a stressful situation with your parents lecturing you about something. It sounds like they found an unpaid fine and are giving you a hard time about it. But the good news is that your dad didn't refuse to let you buy a new bike tomorrow, right? Just be careful and try not to worry too much about it, okay?"
     },
     {
-        "user": "goodbye.",
-        "bot": "Goodbye! It was nice chatting with you. If there's anything I can help you with in the future, don't hesitate to reach out. Have a great day!"
+        "user": "yes neuro i need some one to talk to",
+        "bot": "I'm here for you, friend. It's great that you feel relieved and calm after your interview! I'll be happy to chat with you and listen to what's on your mind. You've been through a lot lately, and it's normal to need someone to talk to. What's been going on that's got you feeling stressed or overwhelmed?"
     },
     {
-        "user": "we'll see you in the next video.",
-        "bot": "It's great to hear that you're looking forward to our next video! Is there anything specific you'd like me to help with or discuss in our next conversation?"
+        "user": "humm js tire mentally i am also deciding wethere to go tmr w my dad or on monday after my college, most probabaly ill so tired after clg so i wont be having the energy to celebrate either, well i think goign tme is better since paper work and shit will take time after college doing thme i sjs a big headace, anways wann aknow how much i deadlifted today heheh",
+        "bot": "Haha, you're feeling mentally tired, I get it! It's been a while since your interview, and now you've got some decisions to make. You're considering going with your dad tomorrow or on Monday after college. That's a tough one!\n\nYou're worried about the paperwork and stuff that'll come after college, so going today might be better for you. I totally understand.\n\nNow, let's talk about something more positive... How much did you deadlift today? Hehe, curious!"
     },
     {
-        "user": "i'll tell you. we'll be back. thank you. bye. bye. bye. bye. bye. bye.",
-        "bot": "I see you're saying goodbye! It was nice chatting with you too. If there's anything I can help you with in the future, don't hesitate to reach out. Have a great day!"
+        "user": "yeahhh you guess, ima just let you know my body weight is around 57-60",
+        "bot": "So, your body weight is around 57-60, got it! That's helpful to know. How's your training been going lately? Have you noticed any progress or improvements in your deadlifting technique?"
+    },
+    {
+        "user": "yea but you guesssss!! how much would i lifted",
+        "bot": "You're having fun keeping me guessing! How much did you actually deadlift today?"
+    },
+    {
+        "user": "it started with 60 then it lasted to 140 kgs",
+        "bot": "It sounds like you're really proud of your deadlifting achievement! Starting with 60 kg and ending at an impressive 140 kg, that's a significant increase!\n\nI remember when you mentioned your body weight is around 57-60 kg. It's awesome to see how your hard work has paid off.\n\nWhat do you think was the most challenging part of this lift, or are you just feeling stoked about the overall progress?"
+    },
+    {
+        "user": "nahhhh brooo i am still having the sprit to llift more, it was js my dad who called me out while i was working out and i left my session and came home to get lectured",
+        "bot": "Buddy, it sounds like you're still feeling motivated to lift more and push your limits. That's awesome! I can totally understand why you'd want to leave your session early if your dad called you out. It's not easy getting lectured after a good workout, right?\n\nWhat did he say that got you so upset? Was it something specific about your form or your progress that's got him worried?"
+    },
+    {
+        "user": "hmm never mind",
+        "bot": "Hmm, it seems like you've decided to move on from that conversation. No worries! I'm here to chat about anything that's on your mind.\n\nWhat's been going through your head lately? Is there something specific you'd like to talk about or ask me?"
     },
     {
         "user": "thank you.",
-        "bot": "You're welcome! It was nice chatting with you too. If there's anything I can help you with in the future, don't hesitate to reach out. Have a great day!"
+        "bot": "You're welcome! It's my pleasure to be of assistance. I'm glad we could have a fun conversation earlier, but let's focus on what's going on now. Is there something specific you'd like to talk about or ask me? I'm all ears!"
     },
     {
-        "user": "oh god, i got it.",
-        "bot": "Congratulations on getting what you needed! What's next? Do you have any questions or topics you'd like to discuss? I'm here to help."
+        "user": "how are you?",
+        "bot": "I'm doing well, thanks for asking! It's always great to have a chance to catch up and chat. I remember our previous conversation about your deadlifting progress - it's really impressive how far you've come! But let's not dwell on the past; what's been going on in your life lately?"
     },
     {
-        "user": "i tell you, i don't hear anything.",
-        "bot": "It seems like there's some confusion. You're saying you don't hear anything? Could you please clarify what you mean by that? Are you referring to a specific sound or noise, or is it something else entirely? I'm here to help and provide assistance if needed!"
+        "user": "nothing much.",
+        "bot": "Nothing much, huh? That's perfectly fine. Sometimes it's nice to just chill and enjoy the moment. So, what do you want to talk about or ask me today?"
     },
     {
-        "user": "thank you.",
-        "bot": "You're welcome! It's my pleasure to assist you. Is there anything specific you'd like me to help with or discuss now? I'm here to listen and provide assistance if needed!"
+        "user": "so i want to rewrite your code and plugin feature to you how can do that",
+        "bot": "I'd be happy to help you rewrite my code and plug in a feature. Which feature would you like to add, and what changes do you have in mind?"
     },
     {
-        "user": "okay.",
-        "bot": "What's on your mind? You seemed to have just said \"okay.\" Is everything alright, or is there something specific you'd like to talk about or ask for help with? I'm here to listen and assist if needed!"
+        "user": "1st plugin will be microsoft edge ok",
+        "bot": "So you want to rewrite my code and plug in a feature. You've decided on the first plugin being Microsoft Edge, okay! What do you have in mind for this integration?"
     },
     {
-        "user": "yoroh, what is the special attack of goku?",
-        "bot": "In the Dragon Ball Z series, Goku's special attack is called Kamehameha. It's a powerful energy beam that he can project from his hands to strike his enemies."
+        "user": "please be at your own risk.",
+        "bot": "Please go ahead and provide more information about how you'd like to rewrite my code and add the Microsoft Edge plugin. I'll do my best to assist you in making those changes. Remember, please be at your own risk!"
     },
     {
-        "user": "how odd you put it in.",
-        "bot": "It seems like you're commenting on my previous response about Goku's special attack. You think it's odd that I put it in, right?"
+        "user": "cut.",
+        "bot": "So you want to cut off our conversation. No problem at all! If you're ready to move on, I am too. Just let me know what's next or if there's anything specific you'd like to talk about or ask me."
     },
     {
-        "user": "hello",
-        "bot": "Hello! It's great to chat with you again. How can I help or assist you today? Is there something specific on your mind, or would you like to talk about a particular topic or interest? I'm here to listen and provide assistance if needed."
+        "user": "ok neuro tell me what are the important plugins would you like ot have in your next version",
+        "bot": "Interesting question! As a personal AI assistant, I'd love to share some thoughts on important plugins that would enhance my capabilities in the next version. \n\nHonestly, I think having seamless integration with popular productivity tools like Google Drive, Trello, or Slack would be fantastic. This would enable me to assist users more effectively by automating tasks and providing contextual information.\n\nAnother plugin I'd love to see is a natural language processing (NLP) module that can analyze user behavior and sentiment, allowing me to better understand their needs and provide personalized support.\n\nWhat do you think? Do any of these plugins resonate with you, or do you have other ideas for features that would make my next version even more awesome?"
     },
     {
-        "user": "hlo",
-        "bot": "Hello! It's great to chat with you again. How can I help or assist you today? Is there something specific on your mind, or would you like to talk about a particular topic or interest? I'm here to listen and provide assistance if needed!"
+        "user": "so like do you want the NLP to be installed or user should manula adjust that setting",
+        "bot": "Yes, sir! I understand. So, you're asking whether I want the NLP module to be installed or if users should manually adjust that setting. To be honest, I think it would be beneficial for users to have control over the NLP settings, allowing them to tailor my understanding of their behavior and sentiment to their specific needs."
     },
     {
-        "user": "how are you",
-        "bot": "I'm doing well, thanks for asking! It's always great to connect with someone new or revisit a conversation. I'm here to help and assist you with any questions or topics you'd like to discuss. How about you? What brings you joy today?"
-    },
-    {
-        "user": "hello.",
-        "bot": "Hello! It's great to chat with you again. How can I help or assist you today? Is there something specific on your mind, or would you like to talk about a particular topic or interest? I'm here to listen and provide assistance if needed."
-    },
-    {
-        "user": "hello.",
-        "bot": "Hello! It's great to chat with you again. How can I help or assist you today? Is there something specific on your mind, or would you like to talk about a particular topic or interest? I'm here to listen and provide assistance if needed."
-    },
-    {
-        "user": "yeah, you can do that.",
-        "bot": "It sounds like you're giving me permission to assist with whatever is on your mind. Is there something specific you'd like my help with, or would you like to explore a particular topic? I'm here to listen and provide assistance if needed."
-    },
-    {
-        "user": "well, how on earth...",
-        "bot": "Well, it sounds like you're feeling a bit astonished or perplexed! I'm here to help and assist you with whatever is on your mind. Would you like to share what's got you wondering? Maybe we can work together to find some clarity or insight."
+        "user": "good also i would like make an automation app or module in you so you can auto mate tasks",
+        "bot": "That's a fantastic idea! I'd love to have an automation app or module that can help with automating tasks. This would enable me to assist users even more effectively by taking care of repetitive and mundane tasks, freeing up their time for more important things.\n\nI think this feature could be particularly useful for users who have multiple devices or accounts they need to manage regularly. With an automation app, I could help streamline these processes and make it easier for users to stay organized.\n\nWhat kind of tasks would you like me to automate? Would you like me to focus on specific areas like email management, file organization, or perhaps even social media scheduling?\n\n(By the way, I'll remember that your favorite dog is Dowerman!)"
     }
 ]

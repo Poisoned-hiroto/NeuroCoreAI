@@ -1,6 +1,6 @@
-# NeuroCoreAI
+# NeuroVisAI
 
-NeuroCoreAI is a modular AI operating companion designed to assist users through natural language, voice interaction, memory, automation, and multimodal capabilities.
+NeuroVisAI is a modular AI operating companion designed to assist users through natural language, voice interaction, memory, automation, and multimodal capabilities.
 
 ## Vision
 

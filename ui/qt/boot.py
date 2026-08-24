@@ -15,7 +15,7 @@ class BootWorker(QThread):
         try:
 
             print("=" * 60)
-            print("🚀 Booting NeuroCoreAI...")
+            print("🚀 Booting NeuroVisAI...")
             print("=" * 60)
 
             from core.bootstrap import assistant

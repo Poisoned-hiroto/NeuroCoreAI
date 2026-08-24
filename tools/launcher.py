@@ -65,12 +65,12 @@ if fps <= 1:
 frame_delay = int(1000 / fps)
 
 cv2.namedWindow(
-    "NeuroCoreAI",
+    "NeuroVisAI",
     cv2.WND_PROP_FULLSCREEN
 )
 
 cv2.setWindowProperty(
-    "NeuroCoreAI",
+    "NeuroVisAI",
     cv2.WND_PROP_FULLSCREEN,
     cv2.WINDOW_FULLSCREEN
 )
@@ -94,7 +94,7 @@ while True:
             last_frame = frame
 
             cv2.imshow(
-                "NeuroCoreAI",
+                "NeuroVisAI",
                 frame
             )
 
@@ -124,7 +124,7 @@ while True:
                 )
 
             cv2.imshow(
-                "NeuroCoreAI",
+                "NeuroVisAI",
                 frame
             )
 

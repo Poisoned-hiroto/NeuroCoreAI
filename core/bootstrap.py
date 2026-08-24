@@ -2,7 +2,7 @@ from core.assistant import Assistant
 from ui.state_manager import StateManager
 
 print("=" * 50)
-print("🚀 Bootstrapping NeuroCoreAI...")
+print("🚀 Bootstrapping NeuroVisAI...")
 print("=" * 50)
 
 # ==========================================
@@ -52,5 +52,5 @@ print("💾 Memory System Loaded")
 print("📜 Chat History Loaded")
 print("🎯 State Manager Ready")
 print("=" * 50)
-print("✅ NeuroCoreAI Ready")
+print("✅ NeuroVisAI Ready")
 print("=" * 50)
